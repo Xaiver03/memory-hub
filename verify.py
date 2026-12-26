@@ -16,7 +16,7 @@ from memoryhub import VERSION
 
 SUITES = ("adapters", "backup", "clients", "management", "ranking", "vault", "workbench", "product", "recall", "winbackup", "winhost", "worker", "takeover")
 FILES = (".gitignore", "LICENSE", "README.md", "GUIDE.md", "SECURITY.md", "build.py", "verify.py",
-         "docs/figures.py", "docs/flow.svg", "docs/modules.svg", "docs/access.svg",
+         "demo.py", "docs/start.svg", "docs/figures.py", "docs/flow.svg", "docs/modules.svg", "docs/access.svg",
          "probes/memos.py", "probes/memos.mjs", "probes/README.md", "tests/smoke.py",
          *("memoryhub/" + s + ".py" for s in build.MODULES),
          *("tests/test_" + s + ".py" for s in SUITES))

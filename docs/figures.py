@@ -81,7 +81,23 @@ def modules():
     write("modules", 384, body)
 
 
+def start():
+    body = ""
+    for x, label, color, steps in [
+        (20, "先体验 · 临时空间", BLUE, ["运行 demo.py", "模拟审核与授权", "检查四次检索结果", "自动清理"]),
+        (346, "正式用 · 个人空间", GREEN, ["构建程序", "初始化本地目录", "打开工作台并采纳", "查询或接入助手"]),
+    ]:
+        body += box(x, 18, 306, 48, color) + text(x+153, 50, label, "white", 21)
+        body += line(f"M{x+42} 102v150", color)
+        for i, title in enumerate(steps):
+            y = 102 + i*50
+            body += f'<circle cx="{x+42}" cy="{y}" r="15" fill="{color}"/>\n'
+            body += text(x+42, y+6, i+1, "white", 17) + text(x+168, y+7, title, INK, 20)
+    write("start", 290, body)
+
+
 if __name__ == "__main__":
+    start()
     flow()
     access()
     modules()
