@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 672 288">
+<rect width="672" height="288" rx="16" fill="#102339"/>
+<g font-family="Inter,Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle">
+<rect x="24" y="28" width="168" height="92" rx="10" fill="#233d58"/>
+<text x="108" y="67" font-size="23" font-weight="600" fill="white">提交候选</text>
+<text x="108" y="95" font-size="17" font-weight="400" fill="white">手写或提取</text>
+<rect x="252" y="28" width="168" height="92" rx="10" fill="#244a79"/>
+<text x="336" y="67" font-size="23" font-weight="600" fill="white">人工审核</text>
+<text x="336" y="95" font-size="17" font-weight="400" fill="white">核对来源</text>
+<rect x="480" y="28" width="168" height="92" rx="10" fill="#81ebce"/>
+<text x="564" y="67" font-size="23" font-weight="600" fill="#093d35">可供检索</text>
+<text x="564" y="95" font-size="17" font-weight="400" fill="#093d35">已采纳且有效</text>
+<text x="222" y="62" font-size="17" font-weight="600" fill="#bfdaff">送审</text>
+<path d="M192 80h54m-8 -7 8 7-8 7" stroke="#bfdaff" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="450" y="62" font-size="17" font-weight="600" fill="#bfdaff">采纳</text>
+<path d="M420 80h54m-8 -7 8 7-8 7" stroke="#bfdaff" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M336 120v54m-7 -8 7 8 7-8" stroke="#f0bc8c" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="336" y="205" font-size="19" font-weight="600" fill="#ffce9f">拒绝</text>
+<path d="M564 120v54m-7 -8 7 8 7-8" stroke="#f0bc8c" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="564" y="205" font-size="19" font-weight="600" fill="#ffce9f">过期或来源变更</text>
+<text x="108" y="205" font-size="19" font-weight="600" fill="#ffce9f">审核前</text>
+<path d="M108 120v54m-7 -8 7 8 7-8" stroke="#f0bc8c" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24" y="223" width="624" height="43" rx="10" fill="#27384c"/>
+<text x="336" y="251" font-size="19" font-weight="600" fill="#ffe1c3">不进入检索结果</text>
+</g></svg>
