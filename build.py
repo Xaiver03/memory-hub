@@ -21,8 +21,8 @@ if WINDOWS:
     spec.loader.exec_module(winhost)
 else:
     import fcntl
-MODULES = ("__init__", "__main__", "adapters", "backup", "clients", "core",
-           "dashboard", "management", "console", "workbench", "ranking", "vault",
+MODULES = ("__init__", "__main__", "adapters", "automatic", "backup", "clients", "connect", "core",
+           "dashboard", "desktop", "management", "console", "workbench", "ranking", "vault",
            "recall", "semantic", "service", "worker", "winhost", "winbackup")
 APP = "memory-hub.pyz"
 ENTRY = b"from memoryhub.__main__ import main\nraise SystemExit(main())\n"

@@ -34,6 +34,8 @@ def parser():
     sub.add_parser("memories",help="查看版本、冲突和待审记忆")
     sub.add_parser("manage",help="从标准输入接收一个记忆管理 JSON 请求")
     sub.add_parser("export",help="仅向标准输出导出当前生效的自研记忆")
+    sub.add_parser("collect", help="按空间设置处理一次收件箱")
+    sub.add_parser("tray", help="启动可选桌面菜单，按需打开工作台和看板")
     web = sub.add_parser("workbench", help="在本机打开临时记忆管理工作台")
     web.add_argument("--open", action="store_true", help="自动打开默认浏览器")
     web.add_argument("--idle", type=int, default=900, help="无操作退出秒数，默认 900")
@@ -50,7 +52,13 @@ def parser():
     hook = sub.add_parser("hook", help="仅处理已绑定目录的 UserPromptSubmit")
     hook.add_argument("project")
     hook.add_argument("binding")
-    hook.add_argument("--memory",action="store_true")
+    mode = hook.add_mutually_exclusive_group()
+    mode.add_argument("--memory",action="store_true")
+    mode.add_argument("--live",action="store_true")
+    for name, label in (("connect","连接"),("disconnect","断开")):
+        link = sub.add_parser(name,help=label+"指定项目的自动召回")
+        link.add_argument("client", choices=["codex","claude"])
+        link.add_argument("project")
     sub.add_parser("compare-ledger", help="用实际台账核对 Worker 用量").add_argument("file")
     mcp = sub.add_parser("mcp", help="默认仅提供统计")
     mcp.add_argument("--memory",action="store_true",help="额外授权读取当前生效的自研记忆")
@@ -80,9 +88,19 @@ def parser():
 def dispatch(home, a):
     cmd = a.cmd
     if cmd == "init":
-        return core.init(home)
+        result = core.init(home)
+        if result["status"] == "created":
+            (home/"inbox").mkdir(mode=0o700, exist_ok=True)
+        return result
     if cmd == "backup" and os.name == "nt":
         raise core.Problem("Windows 暂未提供可验证外置卷的加密备份，未写入任何备份")
+    if cmd in ("connect", "disconnect"):
+        from .connect import configure
+        return configure(home, core.path(a.project), Path(sys.argv[0]).absolute(), a.client,
+                         remove=cmd=="disconnect")
+    if cmd == "collect":
+        from .automatic import scan
+        return scan(home)
     if cmd == "compare-file":
         from .worker import compare_file
         return compare_file(core.path(a.file))
@@ -208,9 +226,16 @@ def main():
             if a.memory and not a.full:
                 raise core.Problem("开放记忆检索需同时指定 --full 和 --memory")
             return service.serve(home, a.full, memory=a.memory, overview=a.overview_only)
+        if a.cmd == "tray":
+            from .desktop import run
+            from .automatic import running
+            with running(home):
+                return run(home)
         if a.cmd == "workbench":
             from .workbench import serve
-            return serve(home, a.idle, a.open)
+            from .automatic import running
+            with running(home):
+                return serve(home, a.idle, a.open)
         with core.operation(home, a.cmd):
             result = dispatch(home, a)
         sys.stdout.buffer.write(core.encode(result))

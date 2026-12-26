@@ -1,25 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 672 288">
-<rect width="672" height="288" rx="16" fill="#102339"/>
-<g font-family="Inter,Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle">
-<rect x="24" y="28" width="168" height="92" rx="10" fill="#233d58"/>
-<text x="108" y="67" font-size="23" font-weight="600" fill="white">提交候选</text>
-<text x="108" y="95" font-size="17" font-weight="400" fill="white">手写或提取</text>
-<rect x="252" y="28" width="168" height="92" rx="10" fill="#244a79"/>
-<text x="336" y="67" font-size="23" font-weight="600" fill="white">人工审核</text>
-<text x="336" y="95" font-size="17" font-weight="400" fill="white">核对来源</text>
-<rect x="480" y="28" width="168" height="92" rx="10" fill="#81ebce"/>
-<text x="564" y="67" font-size="23" font-weight="600" fill="#093d35">可供检索</text>
-<text x="564" y="95" font-size="17" font-weight="400" fill="#093d35">已采纳且有效</text>
-<text x="222" y="62" font-size="17" font-weight="600" fill="#bfdaff">送审</text>
-<path d="M192 80h54m-8 -7 8 7-8 7" stroke="#bfdaff" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="450" y="62" font-size="17" font-weight="600" fill="#bfdaff">采纳</text>
-<path d="M420 80h54m-8 -7 8 7-8 7" stroke="#bfdaff" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M336 120v54m-7 -8 7 8 7-8" stroke="#f0bc8c" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="336" y="205" font-size="19" font-weight="600" fill="#ffce9f">拒绝</text>
-<path d="M564 120v54m-7 -8 7 8 7-8" stroke="#f0bc8c" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="564" y="205" font-size="19" font-weight="600" fill="#ffce9f">过期或来源变更</text>
-<text x="108" y="205" font-size="19" font-weight="600" fill="#ffce9f">审核前</text>
-<path d="M108 120v54m-7 -8 7 8 7-8" stroke="#f0bc8c" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="24" y="223" width="624" height="43" rx="10" fill="#27384c"/>
-<text x="336" y="251" font-size="19" font-weight="600" fill="#ffe1c3">不进入检索结果</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="377.5" viewBox="0 0 672 302">
+<defs><pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse">
+<rect width="16" height="16" fill="#fffcf3"/><path d="M0 1h1" stroke="#dad5c4"/></pattern></defs>
+<rect width="672" height="302" fill="url(#paper)"/>
+<g font-family="Bradley Hand,Kaiti SC,KaiTi,FangSong,FangS-SC,STKaiti,serif" text-anchor="middle">
+<path d="M69 33l53-5 17 16 5 57-69 6z M122 29l2 18 15-3" fill="#fffef9" stroke="#293632" stroke-width="2.4" stroke-linejoin="miter"/>
+<path d="M83 56l41-4M84 68l46-5M86 80l26-3" fill="none" stroke="#234d7a" stroke-width="2" stroke-linejoin="miter"/>
+<path d="M111 90l4-12 34-39 8 7-36 39z M115 78l6 7" fill="#f3cb78" stroke="#293632" stroke-width="2" stroke-linejoin="miter"/>
+<path d="M349 41C310 12 279 80 322 90C358 98 370 50 347 40Z" fill="#e2f3e7" stroke="#11644f" stroke-width="3" stroke-linejoin="miter"/>
+<path d="M351 81l28 25 6-7-29-24M314 62l12 11 19-24" fill="none" stroke="#11644f" stroke-width="4" stroke-linejoin="miter"/>
+<path d="M505 43q30-11 58 5 24-18 56-12l-1 58q-31-5-54 10-28-13-59-4z M563 48l1 56" fill="#fffdf8" stroke="#293632" stroke-width="2.5" stroke-linejoin="miter"/>
+<path d="M518 57l31 3M518 69l32 2M518 81l21 1M579 57l24-5M578 69l25-6" fill="none" stroke="#234d7a" stroke-width="2" stroke-linejoin="miter"/>
+<path d="M608 25l6-14m5 19 15-9m-11 18 14-1" fill="none" stroke="#994529" stroke-width="2" stroke-linejoin="miter"/>
+<text x="217" y="49" font-size="19" fill="#11644f">提取</text>
+<path d="M170 72q42-12 95-4m-14-10 15 10-16 10" fill="none" stroke="#293632" stroke-width="2.5" stroke-linejoin="miter"/>
+<text x="448" y="49" font-size="19" fill="#11644f">自动</text>
+<path d="M401 72q42-12 95-4m-14-10 15 10-16 10" fill="none" stroke="#293632" stroke-width="2.5" stroke-linejoin="miter"/>
+<path d="M49 133q61 -4 122 -1l-3 13q-61 -3 -122 1Z" fill="#f7e3a3" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<text x="110" y="142" font-size="24" fill="#293632">写下结论</text>
+<path d="M110 158q3 14 0 29m-7-8 7 9 7-10" fill="none" stroke="#994529" stroke-width="2" stroke-linejoin="miter"/>
+<text x="110" y="217" font-size="20" fill="#994529">明确送审</text>
+<path d="M275 133q61 -4 122 -1l-3 13q-61 -3 -122 1Z" fill="#f7e3a3" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<text x="336" y="142" font-size="24" fill="#293632">核对来源</text>
+<path d="M336 158q3 14 0 29m-7-8 7 9 7-10" fill="none" stroke="#994529" stroke-width="2" stroke-linejoin="miter"/>
+<text x="336" y="217" font-size="20" fill="#994529">存在冲突</text>
+<path d="M501 133q61 -4 122 -1l-3 13q-61 -3 -122 1Z" fill="#f7e3a3" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<text x="562" y="142" font-size="24" fill="#293632">允许检索</text>
+<path d="M562 158q3 14 0 29m-7-8 7 9 7-10" fill="none" stroke="#994529" stroke-width="2" stroke-linejoin="miter"/>
+<text x="562" y="217" font-size="20" fill="#994529">过期或来源变化</text>
+<path d="M54 228l1 12 266 1 14 10 13-10 270-2v-11" fill="none" stroke="#994529" stroke-width="2" stroke-linejoin="miter"/>
+<text x="336" y="280" font-size="22" fill="#994529">不进入检索结果</text>
 </g></svg>

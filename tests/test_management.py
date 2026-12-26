@@ -108,6 +108,39 @@ class Management(unittest.TestCase):
             self.api("act", revision=self.api("list")["revision"], id=key, action="archive", reason="过时")
             self.assertFalse(recall.context(self.home, self.project, pin, event, memory=True))
 
+
+    def test_edit_pending_and_active_keeps_review_boundary(self):
+        original = self.api("submit", revision=self.api("list")["revision"],
+                            entries=[dict(topic="导入", text="初稿", source="manual", evidence="样例")])
+        def edit(res, **changes):
+            return self.api("edit", id=res["ids"][0], revision=res["revision"], changes=changes)
+        draft = edit(original, text="保留零", topic="订单号")
+        with self.assertRaises(core.Problem):
+            edit(original, text="并发更新")
+        self.assertFalse(self.api("export")["items"])
+        self.assertEqual([r["status"] for r in self.api("list")["items"]], ["rejected","pending"])
+        active = self.api("act", revision=draft["revision"], id=draft["ids"][0],
+                          action="accept", reason="已验证")
+        draft["revision"] = active["revision"]
+        for change in (dict(topic="另一个主题"), dict(source="manual"), dict(text="保留零")):
+            with self.assertRaises(core.Problem):
+                edit(draft, **change)
+        modified = edit(draft, text="保留开头的零")
+        self.assertEqual(self.api("export")["items"][0]["text"], "保留零")
+        self.api("act", revision=modified["revision"], id=modified["ids"][0], action="accept",
+                 reason="再次验证", replace=active["id"])
+        self.assertEqual(self.api("export")["items"][0]["text"], "保留开头的零")
+        self.assertEqual(self.api("list")["items"][-1]["evidence"], "样例")
+
+    def test_edited_source_cannot_lose_provenance(self):
+        key = self.promote()
+        change = self.api("edit", id=key, revision=self.api("list")["revision"], changes={"text":"更正"})
+        self.assertEqual(self.api("list")["items"][-1]["source"], "inbox:review")
+        self.src.write_text("不同来源", encoding="utf8")
+        with self.assertRaises(core.Problem):
+            self.api("edit", id=change["ids"][0], revision=change["revision"], changes={"text":"再改"})
+        self.assertFalse(self.api("export")["items"])
+
     def test_manual_correction_forget_and_export(self):
         original = self.api("list")
         entry = dict(topic="归档",text="旧结论",source="manual",priority=3,expires=0)

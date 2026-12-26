@@ -37,7 +37,7 @@ def render(info):
               else state[workers["status"]])
     db = number(memos["traces"]) + " 条" if memos["status"] == "ok" else state[memos["status"]]
     verify = state.get(backup["status"], "上次已校验" if backup.get("verified") else "上次未校验")
-    pending = info["lessons"].get("pending", 0)
+    pending = info["lessons"].get("pending", 0) + info.get("memory", {}).get("pending", 0)
     audit = ("未记录可核对的搜索事件" if memos.get("searches") == 0 else
              "搜索日志缺少空间归属" if memos.get("unattributed_searches") else
              "已记录搜索事件" if memos.get("searches") else "日志归属未核实")
@@ -62,7 +62,7 @@ def render(info):
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline'">
 <title>记忆中枢 · 本机快照</title>
 <style>
-*{{box-sizing:border-box}}body{{background:#f6f7f4;color:#173931;margin:0;font:16px/1.55 system-ui,sans-serif}}
+*{{box-sizing:border-box}}body{{background:#f6f7f4;color:#173931;margin:0;font:17px/1.55 "FangSong","仿宋","FangSong_GB2312","FangS-SC","仿宋-简","STFangsong","Songti SC","Noto Serif CJK SC","SimSun",serif}}
 main{{max-width:1024px;margin:auto;padding:38px 32px}}header,footer,li{{display:flex;justify-content:space-between;align-items:center;gap:12px}}
 header{{padding-bottom:18px;border-bottom:1px solid #bccbc4}}header b{{font-size:20px}}p,small,footer{{font-size:14px;color:#50665f;margin:3px 0}}
 h1{{margin:28px 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.25}}h2{{font-size:16px;margin:0 0 10px}}strong{{font-size:24px}}

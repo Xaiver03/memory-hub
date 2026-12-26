@@ -1,42 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="343.75" viewBox="0 0 672 275">
-<rect width="672" height="275" rx="16" fill="#f3f6fa"/>
-<g font-family="Inter,Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle">
-<text x="277" y="38" font-size="18" font-weight="600" fill="#51657b">统计</text>
-<text x="381" y="38" font-size="18" font-weight="600" fill="#51657b">概览</text>
-<text x="485" y="38" font-size="18" font-weight="600" fill="#51657b">资料与事实</text>
-<text x="589" y="38" font-size="18" font-weight="600" fill="#51657b">有效记忆</text>
-<rect x="16" y="53" width="640" height="47" rx="10" fill="#ffffff"/>
-<text x="120" y="83" font-size="19" font-weight="600" fill="#2653ad">mcp</text>
-<circle cx="277" cy="76" r="13" fill="#006b58"/>
-<path d="M271 76l4 4 8-9" stroke="white" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M375 76h12" stroke="#7e91a7" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M479 76h12" stroke="#7e91a7" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M583 76h12" stroke="#7e91a7" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="16" y="106" width="640" height="47" rx="10" fill="#e6edf5"/>
-<text x="120" y="136" font-size="19" font-weight="600" fill="#2653ad">--overview-only</text>
-<circle cx="277" cy="129" r="13" fill="#006b58"/>
-<path d="M271 129l4 4 8-9" stroke="white" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="381" cy="129" r="13" fill="#006b58"/>
-<path d="M375 129l4 4 8-9" stroke="white" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M479 129h12" stroke="#7e91a7" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M583 129h12" stroke="#7e91a7" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="16" y="159" width="640" height="47" rx="10" fill="#ffffff"/>
-<text x="120" y="189" font-size="19" font-weight="600" fill="#2653ad">--full</text>
-<circle cx="277" cy="182" r="13" fill="#006b58"/>
-<path d="M271 182l4 4 8-9" stroke="white" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="381" cy="182" r="13" fill="#006b58"/>
-<path d="M375 182l4 4 8-9" stroke="white" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="485" cy="182" r="13" fill="#006b58"/>
-<path d="M479 182l4 4 8-9" stroke="white" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M583 182h12" stroke="#7e91a7" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="16" y="212" width="640" height="47" rx="10" fill="#e6edf5"/>
-<text x="120" y="242" font-size="19" font-weight="600" fill="#2653ad">--full --memory</text>
-<circle cx="277" cy="235" r="13" fill="#006b58"/>
-<path d="M271 235l4 4 8-9" stroke="white" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="381" cy="235" r="13" fill="#006b58"/>
-<path d="M375 235l4 4 8-9" stroke="white" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="485" cy="235" r="13" fill="#006b58"/>
-<path d="M479 235l4 4 8-9" stroke="white" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="589" cy="235" r="13" fill="#006b58"/>
-<path d="M583 235l4 4 8-9" stroke="white" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="345" viewBox="0 0 672 276">
+<defs><pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse">
+<rect width="16" height="16" fill="#fffcf3"/><path d="M0 1h1" stroke="#dad5c4"/></pattern></defs>
+<rect width="672" height="276" fill="url(#paper)"/>
+<g font-family="Bradley Hand,Kaiti SC,KaiTi,FangSong,FangS-SC,STKaiti,serif" text-anchor="middle">
+<path d="M24 53Q315 50 649 54M231 15L229 263" fill="none" stroke="#293632" stroke-width="2" stroke-linejoin="miter"/>
+<text x="278" y="38" font-size="18" fill="#293632">统计</text>
+<text x="382" y="38" font-size="18" fill="#293632">概览</text>
+<text x="486" y="38" font-size="18" fill="#293632">资料与事实</text>
+<text x="590" y="38" font-size="18" fill="#293632">有效记忆</text>
+<text x="119" y="87" font-size="20" fill="#234d7a">mcp</text>
+<path d="M25 105q323 3 622 -1" fill="none" stroke="#c3bda8" stroke-width="1" stroke-linejoin="miter"/>
+<path d="M266 80l9 9q9-15 21-24" fill="none" stroke="#11644f" stroke-width="3.5" stroke-linejoin="miter"/>
+<path d="M374 82l16 -2" fill="none" stroke="#948f80" stroke-width="2" stroke-linejoin="miter"/>
+<path d="M478 82l16 -2" fill="none" stroke="#948f80" stroke-width="2" stroke-linejoin="miter"/>
+<path d="M582 82l16 -2" fill="none" stroke="#948f80" stroke-width="2" stroke-linejoin="miter"/>
+<text x="119" y="138" font-size="20" fill="#234d7a">--overview-only</text>
+<path d="M25 156q323 3 622 -1" fill="none" stroke="#c3bda8" stroke-width="1" stroke-linejoin="miter"/>
+<path d="M266 131l9 9q9-15 21-24" fill="none" stroke="#11644f" stroke-width="3.5" stroke-linejoin="miter"/>
+<path d="M370 131l9 9q9-15 21-24" fill="none" stroke="#11644f" stroke-width="3.5" stroke-linejoin="miter"/>
+<path d="M478 133l16 -2" fill="none" stroke="#948f80" stroke-width="2" stroke-linejoin="miter"/>
+<path d="M582 133l16 -2" fill="none" stroke="#948f80" stroke-width="2" stroke-linejoin="miter"/>
+<text x="119" y="189" font-size="20" fill="#234d7a">--full</text>
+<path d="M25 207q323 3 622 -1" fill="none" stroke="#c3bda8" stroke-width="1" stroke-linejoin="miter"/>
+<path d="M266 182l9 9q9-15 21-24" fill="none" stroke="#11644f" stroke-width="3.5" stroke-linejoin="miter"/>
+<path d="M370 182l9 9q9-15 21-24" fill="none" stroke="#11644f" stroke-width="3.5" stroke-linejoin="miter"/>
+<path d="M474 182l9 9q9-15 21-24" fill="none" stroke="#11644f" stroke-width="3.5" stroke-linejoin="miter"/>
+<path d="M582 184l16 -2" fill="none" stroke="#948f80" stroke-width="2" stroke-linejoin="miter"/>
+<path d="M26 229q92 -4 184 -1l-3 13q-92 -3 -184 1Z" fill="#f7e3a3" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<text x="119" y="240" font-size="20" fill="#234d7a">--full --memory</text>
+<path d="M25 258q323 3 622 -1" fill="none" stroke="#c3bda8" stroke-width="1" stroke-linejoin="miter"/>
+<path d="M266 233l9 9q9-15 21-24" fill="none" stroke="#11644f" stroke-width="3.5" stroke-linejoin="miter"/>
+<path d="M370 233l9 9q9-15 21-24" fill="none" stroke="#11644f" stroke-width="3.5" stroke-linejoin="miter"/>
+<path d="M474 233l9 9q9-15 21-24" fill="none" stroke="#11644f" stroke-width="3.5" stroke-linejoin="miter"/>
+<path d="M578 233l9 9q9-15 21-24" fill="none" stroke="#11644f" stroke-width="3.5" stroke-linejoin="miter"/>
 </g></svg>

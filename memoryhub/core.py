@@ -17,7 +17,7 @@ else:
     import fcntl
 
 DEFAULT = dict(schema=1, sources={}, clients={}, ledger=None, memos=None,
-               backup=None, semantic="off")
+               backup=None, semantic="off", automatic=True)
 LIMIT = 512 * 1024
 VAULT_LIMIT = 4 * 1024 * 1024
 SOURCE_LIMIT = 2 * 1024 * 1024
@@ -158,6 +158,10 @@ def config(home):
 
 def _parse_config(home, raw):
     c = json.loads(raw, object_pairs_hook=unique)
+    if isinstance(c, dict):
+        c.setdefault("automatic", False)
+        if type(c["automatic"]) is not bool:
+            raise Problem("automatic 仅接受布尔值")
     if (not isinstance(c, dict) or c.keys() - {"catalog", "archive_sources"} != DEFAULT.keys() or type(c["schema"]) is not int
             or c["schema"] != 1 or c["semantic"] not in ("off", "siliconflow-public")):
         raise Problem("配置字段或版本不受支持，请对照 init 生成的配置")

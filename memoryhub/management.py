@@ -100,15 +100,23 @@ def execute(home: Path, request):
         _keys(request)
         view = vault.view(home, docs)
         if op == "list":
-            return dict(view, sources=sorted(inbox(home)))
+            return dict(view, sources=sorted(inbox(home)), automatic=core.config(home)["automatic"])
         return dict(schema=1, revision=view["revision"], items=[
             {k:r[k] for k in ("id","version","topic","text","source","sha256","expires","priority")}
             for r in view["items"] if r["published"]])
-    if op == "submit":
+    if op == "edit":
+        _keys(request, "id", "changes", "revision")
+        return vault.edit(home, docs, request["id"], request["changes"], request["revision"])
+    if op in ("submit", "save"):
         _keys(request,"revision","entries")
         rows = request["entries"]
         if not isinstance(rows,list) or any(not isinstance(e,dict) or e.get("source")!="manual" for e in rows):
             raise core.Problem("手工提交只能使用 manual，外部材料请先预览")
+        if op == "save" and core.config(home)["automatic"]:
+            if len(rows) != 1:
+                raise core.Problem("一次保存一条记忆")
+            from .automatic import merge
+            return merge(home, docs, rows, revision=request["revision"], manual=True)
         return vault.submit(home, docs, rows, request["revision"])
     if op in ("preview","import"):
         _keys(request,"source",*(("revision","proof") if op=="import" else ()))

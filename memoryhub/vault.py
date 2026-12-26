@@ -264,3 +264,31 @@ def act(home, docs, key, action, revision, reason, replace=None):
         raise core.Problem("当前状态不允许此操作")
     data["events"].append(dict(id=key, action=action, at=now, reason=reason, replace=replace))
     return dict(id=key, action=action, status=status, revision=_write(home, data, revision))
+
+
+def edit(home, docs, key, changes, revision):
+    """保留来源和版本链。旧提案移入历史与新候选写入在同一次原子提交中完成。"""
+    data, state, current = _read(home)
+    _require(current == revision, _STALE)
+    _require(isinstance(key, str) and key in state[0], "记忆不存在")
+    _require(isinstance(changes, dict) and changes and
+             changes.keys() <= {"topic", "text", "evidence", "priority", "expires"}, "编辑字段不合法")
+    now = int(time.time())
+    old = _project(state, docs, now)[key]
+    _require(old["status"] in ("pending", "accepted"), "请编辑当前版本")
+    _require(not old["stale"], "来源已变化，请从原文件重新提取")
+    values = {k: old[k] for k in _FIELDS if k != "sha256"}
+    values.update(changes)
+    fields = _fields(values, docs)
+    if old["status"] == "accepted" or old["active_id"]:
+        _require(fields["topic"] == old["topic"], "修改已有记忆时须保留原主题")
+    _require(not fields["expires"] or fields["expires"] > now, "到期时间须在未来")
+    _require(_fact(fields) not in data["forgotten"], "该内容已遗忘")
+    new_id = _identity(fields)
+    _require(new_id != key, "内容没有变化")
+    _require(new_id not in state[0], "已有相同版本，请核对历史记录")
+    if old["status"] == "pending":
+        data["events"].append(dict(id=key, action="reject", at=now,
+                                   reason="已编辑，原提案移入历史", replace=None))
+    data["entries"].append(dict(fields, id=new_id, created=now))
+    return dict(ids=[new_id], added=1, revision=_write(home, data, current, reserve=4096))

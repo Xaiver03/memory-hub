@@ -98,7 +98,7 @@ def status(home, c, *, overview=False):
     if c["backup"] and not backup.get("verified"):
         attention.append("backup")
     return dict(version=VERSION, entities=len(c.get("catalog", {}).get("entities", [])), memory=counts, rules=bool(blocks[0][1].strip()),
-                local_search=any(text.strip() for _, text in blocks),
+                local_search=bool(counts["published"]) or any(text.strip() for _, text in blocks),
                 semantic=c["semantic"], resident_model=False, **meta, attention=attention,
                 sessions=checks, workers=ledger, memos=plugin, backup=backup,
                 automatic_recall="unverified")

@@ -10,20 +10,20 @@ PAGE = r'''<!doctype html>
 <style>
 :root{--ink:#163b33;--green:#136849;--light:#e5efe7;--muted:#556b63;--line:#d4dfd7;--paper:#f7f8f4;--red:#993f30}
 *{box-sizing:border-box}
-body{position:relative;min-height:100dvh;margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-button,input,textarea,select{font:inherit;color:inherit;min-width:0;border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:#fff}
-button{display:inline-flex;justify-content:center;align-items:center;gap:7px;cursor:pointer;font-size:14px;font-weight:550;white-space:nowrap}
+body{position:relative;min-height:100dvh;margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "FangSong","仿宋","FangSong_GB2312","FangS-SC","仿宋-简","STFangsong","Songti SC","Noto Serif CJK SC","SimSun",serif}
+button,input,textarea,select{font:inherit;color:inherit;min-width:0;border:1px solid var(--line);border-radius:0;padding:9px 13px;background:#fff}
+button{display:inline-flex;justify-content:center;align-items:center;gap:7px;cursor:pointer;font-size:16px;font-weight:550;white-space:nowrap}
 button:hover{background:#edf2ec;border-color:#a5b8ac}
 button:disabled{opacity:.5;cursor:default}
 button:focus-visible,input:focus,textarea:focus,select:focus,summary:focus-visible{outline:3px solid #77ab9580;outline-offset:1px}
 svg{display:block;flex:none}
 .i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.primary{background:var(--ink);color:#fff;border-color:transparent}
-.primary:hover{background:#225e4f;border-color:transparent}
+.primary{background:#e1efe7;color:#154936;border-color:#79a892}
+.primary:hover{background:#cce5d6;border-color:#54836b}
 .danger{color:var(--red);border-color:#e4b9af}
 .danger:hover{background:#fbe8e1}
-.fill{color:white;background:var(--red)}
-.fill:hover{background:#7c3024}
+.fill{color:var(--red);background:#fff2e9}
+.fill:hover{background:#f8ded3}
 .plain{background:none;border-color:transparent}
 main,header>div{width:min(1080px,calc(100% - 88px));margin:auto}
 header{border-bottom:1px solid var(--line)}
@@ -31,7 +31,7 @@ header>div,.hero,.bar,.actions,.popuphead,.beside,footer{display:flex;align-item
 header>div{min-height:74px}
 .brand,.privacy,.line{display:flex;align-items:center;gap:10px}
 .brand{font-size:19px;font-weight:650;letter-spacing:.02em}
-.privacy,small,p,footer{font-size:13px;color:var(--muted);margin:0}
+.privacy,small,p,footer{font-size:15px;color:var(--muted);margin:0}
 .privacy{gap:6px}
 .privacy button{margin-left:9px;padding:7px}
 .hero{margin:48px 0 34px;align-items:center}
@@ -39,47 +39,47 @@ h1,h2,h3{margin:0;line-height:1.35;overflow-wrap:anywhere}
 h1{font-size:36px;font-weight:650;letter-spacing:.01em}
 h2{font-size:23px}
 h3{font-size:16px}
-.hero p{font-size:14px;margin-top:5px}
+.hero p{font-size:16px;margin-top:5px}
 .actions{gap:10px}
 .actions button{padding:10px 16px}
 nav{display:flex;gap:28px;border-bottom:1px solid var(--line);margin:0 0 22px}
 nav button{color:var(--muted);background:none;padding:0 0 13px;border:0;border-bottom:3px solid transparent;border-radius:0;gap:8px;font-size:15px;line-height:1.4}
 nav button:hover{color:var(--ink);background:transparent;border-color:#b4c8bb}
 nav button[aria-pressed=true]{border-color:var(--green);color:var(--green);font-weight:650}
-.count{font-size:12px;padding:2px 7px;border-radius:5px;background:#e8ede8;min-width:22px;font-variant-numeric:tabular-nums}
+.count{font-size:14px;padding:2px 7px;border-radius:0;background:#e8ede8;min-width:22px;font-variant-numeric:tabular-nums}
 [aria-pressed=true] .count{background:#d9ebde}
 .bar{justify-content:flex-start;margin-bottom:12px}
 .bar small{margin-left:auto;white-space:nowrap}
 .search{position:relative;display:flex;width:min(395px,50%)}
 .search .i{position:absolute;left:13px;top:13px;color:var(--muted)}
-.search input{padding-left:40px;width:100%;font-size:14px}
-.bar select{max-width:210px;font-size:14px;text-overflow:ellipsis}
+.search input{padding-left:40px;width:100%;font-size:16px}
+.bar select{max-width:210px;font-size:16px;text-overflow:ellipsis}
 .bar select,.bar input{height:44px}
 .row,.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,15%) 112px 100px 18px;gap:20px;align-items:center;padding:12px 10px}
-.head{font-size:13px;color:var(--muted);border-bottom:1px solid #b9cbbf}
+.head{font-size:15px;color:var(--muted);border-bottom:1px solid #b9cbbf}
 .row{width:100%;text-align:left;white-space:normal;border:0;border-radius:0;border-bottom:1px solid var(--line);background:none;font-weight:400;padding-block:19px}
 .row:hover{background:#edf3ed;border-bottom-color:#c1d3c6}
 .row>span,.ellipsis{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
 .row b,.row small{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .row b{font-size:16px;font-weight:600}
-.row small{margin-top:4px;font-size:14px}
+.row small{margin-top:4px;font-size:16px}
 .row .state{display:flex;align-items:center}
-.pill{border-radius:6px;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;font-size:12px;font-weight:550;background:#e7ece9;color:#51665f;white-space:nowrap}
+.pill{border-radius:0;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;font-size:14px;font-weight:550;background:#e7ece9;color:#51665f;white-space:nowrap}
 .pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .pending{background:#f8eed7;color:#865a14}
 .live{background:#e0f0e5;color:#185f41}
 .warn{background:#f9e8df;color:#9e3c20}
-.date,.source,.row .i{color:var(--muted);font-size:13px}
+.date,.source,.row .i{color:var(--muted);font-size:15px}
 .row .i{width:16px}
 .empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:42px 20px 52px;border-bottom:1px solid var(--line)}
 .empty h2{font-size:21px;margin:20px 0 9px}
-.empty p{font-size:14px;max-width:32em;text-wrap:balance}
+.empty p{font-size:16px;max-width:32em;text-wrap:balance}
 .empty button{margin-top:20px}
 footer{padding:20px 0 35px;flex-wrap:wrap}
 #pages{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
-#pages button{padding:6px 10px;font-size:13px}
+#pages button{padding:6px 10px;font-size:15px}
 [hidden]{display:none!important}
-dialog{border:none;padding:0;max-width:calc(100% - 24px);width:550px;max-height:calc(100dvh - 32px);border-radius:19px;background:#fbfcfa;color:var(--ink);box-shadow:0 18px 72px #092e222c;overscroll-behavior:contain}
+dialog{border:none;padding:0;max-width:calc(100% - 24px);width:550px;max-height:calc(100dvh - 32px);border-radius:0;background:#fbfcfa;color:var(--ink);box-shadow:0 18px 72px #092e222c;overscroll-behavior:contain}
 dialog::backdrop{background:transparent}
 body:has(dialog[open])::after{content:"";position:absolute;inset:0;background:#102a2466}
 body:has(dialog[open]) #toast{display:none}
@@ -90,10 +90,10 @@ body:has(dialog[open]){overflow:hidden}
 #contents p{line-height:1.65}
 #contents h3{font-size:18px;margin:12px 0 4px}
 #contents .copy{color:var(--ink);font-size:15px;white-space:pre-wrap}
-#contents .notice,#alert,#problem{padding:11px 13px;background:var(--light);border-radius:8px;color:#275a47;font-size:14px}
+#contents .notice,#alert,#problem{padding:11px 13px;background:var(--light);border-radius:0;color:#275a47;font-size:16px}
 #contents .notice{margin-bottom:16px}
 #alert,#problem,#contents .warning{color:#873823;background:#fbece6;overflow-wrap:anywhere;margin-bottom:18px}
-#contents label{display:grid;gap:5px;margin:0 0 14px;font-size:14px;font-weight:550}
+#contents label{display:grid;gap:5px;margin:0 0 14px;font-size:16px;font-weight:550}
 #contents input,#contents textarea,#contents select{width:100%;font-size:15px;font-weight:400}
 textarea{resize:vertical;min-height:88px}
 form{margin:0}
@@ -107,17 +107,17 @@ input.blank:not(:focus){color:transparent!important}
 .controls button:first-child.danger{margin-right:auto}
 .boxline,details{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
 .boxline h3:first-child{margin-top:0!important}
-summary{font-size:14px;cursor:pointer}
-dl{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px 16px;font-size:14px;margin:16px 0 0}
+summary{font-size:16px;cursor:pointer}
+dl{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px 16px;font-size:16px;margin:16px 0 0}
 dd{margin:0;white-space:pre-wrap}
 dt{color:var(--muted)}
 .boxline p+p,details p{margin-top:7px}
 #problem{margin:15px 0 0}
-#toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);padding:12px 20px;border-radius:10px;max-width:90%;color:white;background:var(--ink);box-shadow:0 5px 16px #143e2b21}
+#toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);padding:12px 20px;border-radius:0;max-width:90%;color:var(--ink);background:#e1efe7;border:1px solid #79a892;box-shadow:0 5px 16px #143e2b21}
 @media(max-width:900px){
  main,header>div{width:calc(100% - 52px)}
  nav{gap:0;justify-content:space-between}
- nav button{font-size:14px;gap:5px}
+ nav button{font-size:16px;gap:5px}
  .head,.row{grid-template-columns:minmax(0,1fr) 110px 95px 85px 16px;gap:12px;padding-inline:3px}
 }
 @media(max-width:700px){
@@ -125,16 +125,16 @@ dt{color:var(--muted)}
  header>div{min-height:62px}
  .brand{font-size:17px;gap:7px}
  .brand svg{width:27px}
- .privacy{font-size:12px}
+ .privacy{font-size:14px}
  .privacy button{margin:0;padding:7px}
  .privacy button span{display:none}
  .hero{display:block;margin:25px 0 21px}
  h1{font-size:29px}
- .hero p{font-size:13px}
+ .hero p{font-size:15px}
  .actions{justify-content:flex-start;margin-top:17px}
  .actions button{flex:1;padding:9px 10px}
  nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:15px;padding-bottom:15px}
- nav button{padding:8px 3px;gap:6px;border:none;border-radius:6px;font-size:13px}
+ nav button{padding:8px 3px;gap:6px;border:none;border-radius:0;font-size:15px}
  nav button[aria-pressed=true]{background:#dfede3}
  .count{padding:1px 4px;font-size:11px;min-width:16px}
  [aria-pressed=true] .count{background:#fff9}
@@ -142,7 +142,7 @@ dt{color:var(--muted)}
  .bar small,.head{display:none}
  .search{flex:1;width:auto;min-width:0}
  .bar select{width:34%;padding-inline:7px}
- .bar select,.bar input{font-size:14px}
+ .bar select,.bar input{font-size:16px}
  .row{grid-template-columns:minmax(0,1fr) auto auto;gap:10px 13px;padding:16px 0}
  .row .subject{grid-column:1/-1}
  .row .state{grid-column:1;grid-row:2}
@@ -153,16 +153,18 @@ dt{color:var(--muted)}
  .empty{padding:34px 0}
  .empty svg{width:116px;height:80px}
  .empty h2{font-size:19px;margin:12px 0 6px}
- .empty p{font-size:13px}
+ .empty p{font-size:15px}
  .popuphead{padding:16px 17px 13px}
  h2{font-size:20px}
  #contents{padding:18px}
- .controls{gap:7px}
- .controls button{font-size:13px;padding:9px 11px}
+ .controls{gap:7px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .controls button:first-child.danger{margin-right:0}
+ .controls button:only-child{grid-column:1/-1}
+ .controls button{font-size:15px;padding:9px 11px}
  .fields{grid-template-columns:1fr;gap:0}
- footer{font-size:12px;gap:9px}
+ footer{font-size:14px;gap:9px}
  #pages{gap:8px}
- #pages button{font-size:12px;padding:6px 8px}
+ #pages button{font-size:14px;padding:6px 8px}
 }
 </style></head>
 <body>
@@ -177,11 +179,7 @@ dt{color:var(--muted)}
 <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 </defs></svg>
 <header><div>
-<div class="brand"><svg viewBox="0 0 34 34" width="32" height="32" aria-hidden="true">
-<rect width="34" height="34" rx="10" fill="#163b33"/>
-<path d="m6 19 11 6 11-6v4l-11 6-11-6z" fill="#90c6ae"/>
-<path d="m6 12 11-6 11 6-11 6z" fill="#f2f7ed"/>
-<path d="m6 14 11 6 11-6v3l-11 6-11-6z" fill="#b9e3c5"/></svg>记忆中枢</div>
+<div class="brand"><svg width="32" height="32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#e1efe7" stroke="#225747" stroke-width="2" d="M3 3H29V29H3Z"/><path d="M9 23V10L16 17L23 10V23" fill="none" stroke="#225747" stroke-width="2.4"/></svg>记忆中枢</div>
 <div class="privacy"><svg class="i"><use href="#lock"/></svg>本机空间
 <button type="button" class="plain" id="refreshBtn" aria-label="刷新"><svg class="i"><use href="#refresh"/></svg><span>刷新</span></button></div>
 </div></header>
@@ -335,7 +333,7 @@ function rows(){
     if(items.length){
       empty.append(el('h2','没有符合条件的记忆'),el('p','换个关键词或清除筛选条件。'),btn('查看全部',()=>reset(0)));
     }else{
-      empty.append(el('h2','还没有记忆'),el('p','添加一条项目约定，或从收件箱提取候选，审核后即可检索。'),btn('添加第一条记忆',()=>create(),'primary'));
+      empty.append(el('h2','还没有记忆'),el('p','添加一条项目约定，或从收件箱提取记忆。'),btn('添加第一条记忆',()=>create(),'primary'));
     }
     list.append(empty);
   }
@@ -348,12 +346,14 @@ function rows(){
   }
 }
 function reset(i){tab=i;page=0;$('search').value='';$('source').value='';render()}
+let automatic=false;
 async function load(jump){
   const request=++seq;
   $('refreshBtn').disabled=true;document.querySelector('main').inert=true;
   try{
     const data=await api('list');
     if(request!==seq)return;
+    automatic=data.automatic;
     items=data.items.sort((a,b)=>b.updated-a.updated||b.version-a.version);
     revision=data.revision;sources=data.sources.filter(s=>s.startsWith('inbox:'));
     message($('alert'),'');
@@ -393,6 +393,7 @@ async function save(op,data,success,jump){
   try{
     const result=await api(op,{revision,...data});
     modal.close();
+    if(result.accepted){jump=2;success='记忆已生效'}
     const ok=await load(jump);
     if(ok)toast(result.added===0?'内容已存在，未新增记忆':success);
     else toast('操作已提交，请重新连接后核对');
@@ -408,9 +409,10 @@ function field(form,label,name,control,limit,required=true){
 }
 const clean=s=>s.trim().replace(/[\r\n]+/g,' ');
 function create(previous){
-  openPanel(previous?'提交纠错':'新建记忆');
+  const draft=previous?.status==='pending';
+  openPanel(previous?.status==='history'?'另存为手动提案':previous?(draft?'编辑提案':'编辑记忆'):'新建记忆');
   const form=el('form');
-  box.append(el('p',previous?'纠错会新建候选。采纳新版本前，原版本的状态保持不变。':'只填写允许共享的结论。采纳后，获准检索的客户端可以读到正文。','notice'),form);
+  box.append(el('p',previous?.status==='history'?'将作为手动提案保存，不再跟踪原文件。':previous?(draft?'保存后原提案移入历史，修改后的内容仍需审核。':'修改后生成同主题提案，审核前不会替换原记忆。'):automatic?'新主题自动生效，同主题冲突转入待审核。':'采纳后，获授权的助手可以读取正文。','notice'),form);
   const topic=field(form,'主题','topic',el('input'),80);
   topic.placeholder='例如，项目交付规范';
   const body=field(form,'记忆内容','text',el('textarea'),640);
@@ -422,7 +424,8 @@ function create(previous){
   priority.value=String(previous?.priority||3);
   const expiry=field(fields,'到期日（可选）','expires',el('input'),null,false);expiry.type='date';
   if(previous){
-    topic.value=previous.topic;topic.readOnly=true;body.value=previous.text;
+    topic.value=previous.topic;topic.readOnly=previous.status!=='history'&&(!draft||!!previous.active_id);body.value=previous.text;
+    evidence.value=previous.evidence||"";
     if(previous.expires>Date.now()/1000){
       const d=new Date(previous.expires*1000);
       expiry.value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -430,7 +433,7 @@ function create(previous){
   }
   expiry.oninput=()=>expiry.classList.toggle('blank',!expiry.value);
   expiry.oninput();
-  const submit=el('button','提交审核','primary');submit.type='submit';
+  const submit=el('button',draft?'保存提案':previous?'提交修改':automatic?'保存记忆':'提交审核','primary');submit.type='submit';
   form.append(controls(btn('取消',()=>modal.close()),submit));
   form.onsubmit=e=>{
     e.preventDefault();
@@ -438,7 +441,11 @@ function create(previous){
     if(expiry.value&&!(expires>Date.now()/1000))return warn(Error('请选择尚未到期的日期。'));
     const entry={topic:clean(topic.value),text:clean(body.value),source:'manual',evidence:clean(evidence.value),priority:Number(priority.value),expires};
     if(!entry.topic||!entry.text)return warn(Error('请填写主题和记忆内容。'));
-    save('submit',{entries:[entry]},'已提交，等待审核',1);
+    if(previous&&previous.status!=='history'){
+      const {source,...changes}=entry;
+      return save('edit',{id:previous.id,changes},'修改已保存，等待审核',1);
+    }
+    save(previous?'submit':'save',{entries:[entry]},'已提交，等待审核',1);
   };
   (previous?body:topic).focus();
 }
@@ -478,7 +485,10 @@ function detail(x){
   if(x.sha256)details.append(el('p','来源摘要 '+x.sha256));
   for(const h of x.history||[])details.append(el('p',date(h.at,true)+' · '+(statusNames[h.status]||h.status)+' '+(h.reason||'')));
   box.append(details);
-  const actions=[btn('遗忘',()=>decide(x,'forget'),'danger'),btn('纠错',()=>create(x))];
+  const actions=[btn('遗忘',()=>decide(x,'forget'),'danger')];
+  if(active(x)&&!x.stale)actions.push(btn(x.status==='pending'?'编辑提案':'编辑记忆',()=>create(x)));
+
+  if(!active(x))actions.push(btn('另存为手动提案',()=>create({...x,status:'history'})));
   if(x.status==='accepted')actions.push(btn('归档',()=>decide(x,'archive')));
   if(x.status==='pending'){
     actions.push(btn('拒绝',()=>decide(x,'reject')));

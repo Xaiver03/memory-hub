@@ -14,9 +14,9 @@ import zipfile
 import build
 from memoryhub import VERSION
 
-SUITES = ("adapters", "backup", "clients", "management", "ranking", "vault", "workbench", "product", "recall", "winbackup", "winhost", "worker", "takeover")
+SUITES = ("adapters", "automatic", "backup", "clients", "desktop", "management", "ranking", "vault", "workbench", "product", "recall", "winbackup", "winhost", "worker", "takeover")
 FILES = (".gitignore", "LICENSE", "README.md", "GUIDE.md", "SECURITY.md", "build.py", "verify.py",
-         "demo.py", "docs/start.svg", "docs/figures.py", "docs/flow.svg", "docs/modules.svg", "docs/access.svg",
+         "demo.py", "start.py", "docs/icon.svg", "docs/workbench.png", "docs/start.svg", "docs/figures.py", "docs/flow.svg", "docs/modules.svg", "docs/access.svg",
          "probes/memos.py", "probes/memos.mjs", "probes/README.md", "tests/smoke.py",
          *("memoryhub/" + s + ".py" for s in build.MODULES),
          *("tests/test_" + s + ".py" for s in SUITES))
@@ -54,6 +54,11 @@ def sources():
             src = build.ROOT/name
             check(src.resolve() == src and src.is_file() and src.stat().st_nlink == 1, name)
             data = src.read_bytes()
+            if name == "docs/workbench.png":
+                check(build.sha(data) == "4ccee8f4683e68ce892c4968001d5ea624250d787c4986b6a7aab6347a39bebb",
+                      "仅允许已核对的合成工作台截图")
+                out.writestr(build.member("memory-hub/"+name), data)
+                continue
             check(len(data) < 512*1024 and b"\0" not in data and not PRIVATE.search(data), name)
             check(not build.DENY.search(data), name)
             if name.endswith(".py"):

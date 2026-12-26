@@ -1,34 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="362.5" viewBox="0 0 672 290">
-<rect width="672" height="290" rx="16" fill="#f3f6fa"/>
-<g font-family="Inter,Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle">
-<rect x="20" y="18" width="306" height="48" rx="10" fill="#2653ad"/>
-<text x="173" y="50" font-size="21" font-weight="600" fill="white">先体验 · 临时空间</text>
-<path d="M62 102v150" stroke="#2653ad" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="62" cy="102" r="15" fill="#2653ad"/>
-<text x="62" y="108" font-size="17" font-weight="600" fill="white">1</text>
-<text x="188" y="109" font-size="20" font-weight="600" fill="#132c42">运行 demo.py</text>
-<circle cx="62" cy="152" r="15" fill="#2653ad"/>
-<text x="62" y="158" font-size="17" font-weight="600" fill="white">2</text>
-<text x="188" y="159" font-size="20" font-weight="600" fill="#132c42">模拟审核与授权</text>
-<circle cx="62" cy="202" r="15" fill="#2653ad"/>
-<text x="62" y="208" font-size="17" font-weight="600" fill="white">3</text>
-<text x="188" y="209" font-size="20" font-weight="600" fill="#132c42">检查四次检索结果</text>
-<circle cx="62" cy="252" r="15" fill="#2653ad"/>
-<text x="62" y="258" font-size="17" font-weight="600" fill="white">4</text>
-<text x="188" y="259" font-size="20" font-weight="600" fill="#132c42">自动清理</text>
-<rect x="346" y="18" width="306" height="48" rx="10" fill="#006b58"/>
-<text x="499" y="50" font-size="21" font-weight="600" fill="white">正式用 · 个人空间</text>
-<path d="M388 102v150" stroke="#006b58" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="388" cy="102" r="15" fill="#006b58"/>
-<text x="388" y="108" font-size="17" font-weight="600" fill="white">1</text>
-<text x="514" y="109" font-size="20" font-weight="600" fill="#132c42">构建程序</text>
-<circle cx="388" cy="152" r="15" fill="#006b58"/>
-<text x="388" y="158" font-size="17" font-weight="600" fill="white">2</text>
-<text x="514" y="159" font-size="20" font-weight="600" fill="#132c42">初始化本地目录</text>
-<circle cx="388" cy="202" r="15" fill="#006b58"/>
-<text x="388" y="208" font-size="17" font-weight="600" fill="white">3</text>
-<text x="514" y="209" font-size="20" font-weight="600" fill="#132c42">打开工作台并采纳</text>
-<circle cx="388" cy="252" r="15" fill="#006b58"/>
-<text x="388" y="258" font-size="17" font-weight="600" fill="white">4</text>
-<text x="514" y="259" font-size="20" font-weight="600" fill="#132c42">查询或接入助手</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="430" viewBox="0 0 672 344">
+<defs><pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse">
+<rect width="16" height="16" fill="#fffcf3"/><path d="M0 1h1" stroke="#dad5c4"/></pattern></defs>
+<rect width="672" height="344" fill="url(#paper)"/>
+<g font-family="Bradley Hand,Kaiti SC,KaiTi,FangSong,FangS-SC,STKaiti,serif" text-anchor="middle">
+<path d="M335 22q-4 149 1 306" fill="none" stroke="#c3bda8" stroke-width="1.5" stroke-linejoin="miter"/>
+<path d="M54 40q114 -4 228 -1l-3 13q-114 -3 -228 1Z" fill="#d7e8f8" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<text x="168" y="48" font-size="24" fill="#234d7a">先体验 · 临时空间</text>
+<text x="168" y="98" font-size="22" fill="#293632">运行 demo.py</text>
+<path d="M167 110q4 12 0 23m-7-8 7 9 8-10" fill="none" stroke="#234d7a" stroke-width="2.3" stroke-linejoin="miter"/>
+<text x="168" y="165" font-size="22" fill="#293632">模拟审核与授权</text>
+<path d="M167 177q4 12 0 23m-7-8 7 9 8-10" fill="none" stroke="#234d7a" stroke-width="2.3" stroke-linejoin="miter"/>
+<text x="168" y="232" font-size="22" fill="#293632">检查四次检索结果</text>
+<path d="M167 244q4 12 0 23m-7-8 7 9 8-10" fill="none" stroke="#234d7a" stroke-width="2.3" stroke-linejoin="miter"/>
+<text x="168" y="299" font-size="22" fill="#293632">自动清理</text>
+<path d="M390 40q114 -4 228 -1l-3 13q-114 -3 -228 1Z" fill="#cfe8d5" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<text x="504" y="48" font-size="24" fill="#11644f">正式用 · 个人空间</text>
+<text x="504" y="98" font-size="22" fill="#293632">运行 start.py</text>
+<path d="M503 110q4 12 0 23m-7-8 7 9 8-10" fill="none" stroke="#11644f" stroke-width="2.3" stroke-linejoin="miter"/>
+<text x="504" y="165" font-size="22" fill="#293632">安装并初始化</text>
+<path d="M503 177q4 12 0 23m-7-8 7 9 8-10" fill="none" stroke="#11644f" stroke-width="2.3" stroke-linejoin="miter"/>
+<text x="504" y="232" font-size="22" fill="#293632">连接助手或打开工作台</text>
+<path d="M503 244q4 12 0 23m-7-8 7 9 8-10" fill="none" stroke="#11644f" stroke-width="2.3" stroke-linejoin="miter"/>
+<text x="504" y="299" font-size="22" fill="#293632">查询或接入助手</text>
 </g></svg>
